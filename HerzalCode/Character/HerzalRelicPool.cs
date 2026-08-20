@@ -1,0 +1,13 @@
+﻿using BaseLib.Abstracts;
+using Herzal.HerzalCode.Extensions;
+using Godot;
+
+namespace Herzal.HerzalCode.Character;
+
+public class HerzalRelicPool : CustomRelicPoolModel
+{
+    public override Color LabOutlineColor => Herzal.Color;
+
+    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
+    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+}
