@@ -22,26 +22,29 @@ public class ScrapMetal() : HerzalCard(0,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [EnergyHoverTip, HoverTipFactory.FromPower<ArmorPower>()];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new PowerVar<ArmorPower>(3)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        if (Owner.Creature.Player != null)
+            await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner.Creature.Player);
         await PowerCmd.Apply<ArmorPower>(choiceContext, Owner.Creature,
             DynamicVars["ArmorPower"].IntValue, Owner.Creature, this);
     }
 
     public static IEnumerable<ScrapMetal> Create(Player owner, int amount, ICombatState combatState)
     {
-        List<ScrapMetal> scrapList = new List<ScrapMetal>();
-        for (int index = 0; index < amount; ++index)
+        var scrapList = new List<ScrapMetal>();
+        for (var index = 0; index < amount; ++index)
             scrapList.Add(combatState.CreateCard<ScrapMetal>(owner));
         return scrapList;
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<ArmorPower>().UpgradeValueBy(2);
+        DynamicVars.Energy.UpgradeValueBy(1);
+        //DynamicVars.Power<ArmorPower>().UpgradeValueBy(2);
     }
 }

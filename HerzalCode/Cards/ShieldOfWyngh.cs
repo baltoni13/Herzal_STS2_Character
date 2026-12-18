@@ -30,6 +30,6 @@ public class ShieldOfWyngh() : HerzalCard(2,
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(4);
-        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
+        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(1);
     }
 }

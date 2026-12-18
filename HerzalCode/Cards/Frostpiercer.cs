@@ -14,7 +14,7 @@ public class Frostpiercer() : HerzalCard(1,
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(4)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -26,6 +26,6 @@ public class Frostpiercer() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(3);
+        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
     }
 }

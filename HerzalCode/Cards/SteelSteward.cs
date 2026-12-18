@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Herzal.HerzalCode.Cards;
 
 public class SteelSteward() : HerzalCard(1,
-    CardType.Skill, CardRarity.Uncommon,
+    CardType.Skill, CardRarity.Common,
     TargetType.Self)
 {
     public override bool GainsBlock => true;
@@ -21,8 +21,8 @@ public class SteelSteward() : HerzalCard(1,
     ];
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(3),
-        new CalculationExtraVar(3),
+        new CalculationBaseVar(4),
+        new CalculationExtraVar(2),
         new CalculatedBlockVar(ValueProp.Move).WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, _) =>
         {
             if (card.Owner.PlayerCombatState != null)
@@ -46,6 +46,7 @@ public class SteelSteward() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
+        DynamicVars.CalculationBase.UpgradeValueBy(1);
         DynamicVars.CalculationExtra.UpgradeValueBy(1);
     }
 }

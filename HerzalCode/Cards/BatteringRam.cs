@@ -1,7 +1,6 @@
 using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -10,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class BatteringRam() : HerzalCard(6,
+public class BatteringRam() : HerzalCard(5,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
@@ -18,13 +17,30 @@ public class BatteringRam() : HerzalCard(6,
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(16, ValueProp.Move)];
 
+    private decimal _maxEnergyCost;
+
+    private decimal MaxEnergyCost
+    {
+        get => _maxEnergyCost;
+        set
+        {
+            AssertMutable();
+            _maxEnergyCost = value;
+        }
+    }
+    
+    
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
-    {
+    { 
         if (cardPlay.Target != null)
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(cardPlay.Target)
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
                 .Execute(choiceContext);
+        var armorToBeSpent = MaxEnergyCost - EnergyCost.GetWithModifiers(CostModifiers.All);
+        //Need to check card isn't autoplayed before spending Armor!!!!
+        await PowerCmd.ModifyAmount(choiceContext, Owner.Creature.GetPower<ArmorPower>()!, -armorToBeSpent,
+            Owner.Creature, cardPlay.Card);
     }
 
     protected override void OnUpgrade()
@@ -32,7 +48,22 @@ public class BatteringRam() : HerzalCard(6,
         DynamicVars.Damage.UpgradeValueBy(4);
     }
     
-    public override Task AfterCardEnteredCombat(CardModel card)
+    public override bool TryModifyEnergyCostInCombatLate(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
+    {
+        if (card != this)
+        {
+            modifiedCost = originalCost;
+            return false;
+        }
+        MaxEnergyCost = originalCost;
+        modifiedCost = originalCost - Owner.Creature.GetPowerAmount<ArmorPower>();
+        return true;
+    }
+    
+    /*public override Task AfterCardEnteredCombat(CardModel card)
     {
         if (card != this || IsClone )
             return Task.CompletedTask;
@@ -47,7 +78,7 @@ public class BatteringRam() : HerzalCard(6,
             return Task.CompletedTask;
         ReduceCostBy((int)amount);
         return Task.CompletedTask;
-    }
+    }*/
 
     private void ReduceCostBy(int amount) => EnergyCost.AddThisCombat(-amount);
     

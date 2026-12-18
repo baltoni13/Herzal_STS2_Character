@@ -14,11 +14,11 @@ public class Pandemic() : HerzalCard(2, CardType.Skill,
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(5), new DynamicVar("StrengthLoss", 11)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(2), new DynamicVar("StrengthLoss", 11)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<WitherbloomPower>(), HoverTipFactory.FromPower<StrengthPower>()
+        HoverTipFactory.FromPower<StrengthPower>()
     ];
 
     protected override async Task OnPlay(
@@ -27,9 +27,9 @@ public class Pandemic() : HerzalCard(2, CardType.Skill,
     {
         if (cardPlay.Target != null)
         {
-            await PowerCmd.Apply<WitherbloomPower>(choiceContext, cardPlay.Target,
+            /*await PowerCmd.Apply<WitherbloomPower>(choiceContext, cardPlay.Target,
                 DynamicVars.Power<WitherbloomPower>().BaseValue,
-                Owner.Creature, this);
+                Owner.Creature, this);*/
             await PowerCmd.Apply<PandemicPower>(choiceContext, cardPlay.Target,
                 DynamicVars["StrengthLoss"].BaseValue, Owner.Creature, this);
         }
@@ -38,7 +38,7 @@ public class Pandemic() : HerzalCard(2, CardType.Skill,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
-        DynamicVars["StrengthLoss"].UpgradeValueBy(3);
+        //DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(1);
+        DynamicVars["StrengthLoss"].UpgradeValueBy(4);
     }
 }

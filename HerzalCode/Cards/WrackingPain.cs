@@ -15,7 +15,7 @@ public class WrackingPain() : HerzalCard(1,
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(8)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -27,11 +27,11 @@ public class WrackingPain() : HerzalCard(1,
             DynamicVars.Power<WitherbloomPower>().BaseValue,
             Owner.Creature, this);
         await CreatureCmd.Damage(choiceContext, cardPlay.Target, cardPlay.Target.GetPowerAmount<WitherbloomPower>(),
-            ValueProp.Unblockable | ValueProp.Unpowered, Owner.Creature, this);
+            ValueProp.Unblockable | ValueProp.Unpowered, this, cardPlay);
     }
     
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
+        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(3);
     }
 }

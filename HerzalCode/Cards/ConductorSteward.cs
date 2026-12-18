@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class ConductorSteward() : HerzalCard(1,
+public class ConductorSteward() : HerzalCard(2,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)
 {
@@ -16,7 +16,7 @@ public class ConductorSteward() : HerzalCard(1,
         (CardTag)HerzalCardTag.Steward
     ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(11, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Move)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -24,7 +24,7 @@ public class ConductorSteward() : HerzalCard(1,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
@@ -34,6 +34,6 @@ public class ConductorSteward() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

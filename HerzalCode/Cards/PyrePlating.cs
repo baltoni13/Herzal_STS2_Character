@@ -22,7 +22,7 @@ public class PyrePlating() : HerzalCard(1,
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(6, ValueProp.Move), new PowerVar<StrengthPower>(2)];
+        [new BlockVar(6, ValueProp.Move), new PowerVar<StrengthPower>(3)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

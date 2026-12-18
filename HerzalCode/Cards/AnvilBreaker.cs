@@ -28,7 +28,7 @@ public class AnvilBreaker() : HerzalCard(1,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.CalculatedDamage)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_heavy_blunt", tmpSfx: "heavy_attack.mp3")
                 .Execute(choiceContext);

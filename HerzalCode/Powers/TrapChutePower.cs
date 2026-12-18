@@ -33,7 +33,7 @@ public class TrapChutePower() : HerzalPower
     public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
-        if (target != Owner || result.UnblockedDamage <= 0)
+        if (target != Owner || result.UnblockedDamage <= 0 || !props.IsPoweredAttack())
             return Task.CompletedTask;
         TookDamageThisTurn = true;
         return Task.CompletedTask;

@@ -22,7 +22,7 @@ public class KnucklerSteward() : HerzalCard(1,
         (CardTag)HerzalCardTag.Steward
     ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Burststone>();
 
@@ -31,7 +31,7 @@ public class KnucklerSteward() : HerzalCard(1,
         CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target!);
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(2).FromCard(this).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(2).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         await PowerCmd.Apply<KnucklerStewardPower>(choiceContext, Owner.Creature, 1, Owner.Creature, (CardModel) this);
     }
 

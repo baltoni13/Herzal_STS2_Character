@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clemafyv01k6r"
-path="res://.godot/imported/map_marker_char_name.png-97555dd0ae64695c65e466a897eb4aae.ctex"
+uid="uid://blgmvn1gfufm1"
+path="res://.godot/imported/char_select_Herzal_locked.png-994b87b88084ffedb38a43f234c4b3d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Herzal/images/charui/map_marker_char_name.png"
-dest_files=["res://.godot/imported/map_marker_char_name.png-97555dd0ae64695c65e466a897eb4aae.ctex"]
+source_file="res://Herzal/images/charui/char_select_Herzal_locked.png"
+dest_files=["res://.godot/imported/char_select_Herzal_locked.png-994b87b88084ffedb38a43f234c4b3d5.ctex"]
 
 [params]
 

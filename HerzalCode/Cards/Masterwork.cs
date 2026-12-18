@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class Masterwork() : HerzalCard(3,
+public class Masterwork() : HerzalCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
@@ -16,7 +16,7 @@ public class Masterwork() : HerzalCard(3,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ArmorPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(30)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(20)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -28,6 +28,6 @@ public class Masterwork() : HerzalCard(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ArmorPower"].UpgradeValueBy(10);
+        DynamicVars["ArmorPower"].UpgradeValueBy(5);
     }
 }

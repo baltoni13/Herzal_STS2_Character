@@ -1,4 +1,6 @@
 using BaseLib.Abstracts;
+using Herzal.HerzalCode.Cards;
+using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;

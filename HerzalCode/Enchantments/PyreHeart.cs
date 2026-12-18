@@ -1,12 +1,14 @@
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using Herzal.HerzalCode.Extensions;
+using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Enchantments;
@@ -17,42 +19,42 @@ public sealed class PyreHeart : CustomEnchantmentModel
     
     public override bool CanEnchantCardType(CardType cardType) => cardType == CardType.Attack;
   
-    protected override IEnumerable<DynamicVar> CanonicalVars => [ new DamageVar(2, ValueProp.Move) ];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [ new CalculationBaseVar(2) ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Fatal)];
     
-    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    private bool _enchantedAttackIsKilling;
+    private bool EnchantedAttackIsKilling
     {
-        if (command.ModelSource != Card)
-            return Task.CompletedTask;
-        foreach(var list in command.Results)
-            foreach (var target in list)
-            { 
-                var shouldTriggerFatal = target.Receiver.Powers.All(p => p.ShouldOwnerDeathTriggerFatal());
-                if (!shouldTriggerFatal || !command.Results.SelectMany(r => r)
-                        .Any((Func<DamageResult, bool>)(r => r.WasTargetKilled)))
-                continue;
-                if (Card.DynamicVars.Values.OfType<DamageVar>().Any())
-                {
-                    Card.DynamicVars.Damage?.UpgradeValueBy(DynamicVars.Damage.BaseValue);
-                    Card.DeckVersion?.DynamicVars.Damage?.UpgradeValueBy(DynamicVars.Damage.BaseValue);
-                }
-                if (Card.DynamicVars.Values.OfType<CalculationBaseVar>().Any())
-                {
-                    Card.DynamicVars.CalculationBase?.UpgradeValueBy(DynamicVars.Damage.BaseValue);
-                    Card.DeckVersion?.DynamicVars.CalculationBase?.UpgradeValueBy(DynamicVars.Damage.BaseValue);
-                }
-            }
+        get => _enchantedAttackIsKilling;
+        set
+        {
+            AssertMutable();
+            _enchantedAttackIsKilling = value;
+        }
+    }
+
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        EnchantedAttackIsKilling = cardPlay.Card == Card;
         return Task.CompletedTask;
     }
-    
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+
+    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
-        if (cardPlay.Card != Card)
+        EnchantedAttackIsKilling = false;
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented,
+        float deathAnimLength)
+    {
+        if (!EnchantedAttackIsKilling || !creature.Powers.All(p => p.ShouldOwnerDeathTriggerFatal()))
             return Task.CompletedTask;
-        Amount += 2;
+        var totalDamageIncrease = DynamicVars.CalculationBase.IntValue;
+        Amount += totalDamageIncrease;
         if (Card.DeckVersion != null) 
-            Card.DeckVersion.Enchantment!.Amount += 2;
+            Card.DeckVersion.Enchantment!.Amount += totalDamageIncrease;
         return Task.CompletedTask;
     }
 
@@ -60,6 +62,6 @@ public sealed class PyreHeart : CustomEnchantmentModel
     {
         return (Amount - 1);
     }
-
+    
     protected override string CustomIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".EnchantmentImagePath();
 }

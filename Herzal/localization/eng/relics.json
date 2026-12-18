@@ -20,11 +20,10 @@
   "HERZAL-HEPHS_BLUEPRINTS.description": "Whenever you spend [gold]Armor[/gold], gain [blue]{StrengthPower:diff()}[/blue] [gold]Strength[/gold] this turn.",
   "HERZAL-HEPHS_BLUEPRINTS.flavor": "The additions Herzal's daughter has made to the Skull Crusher build upon his designs in ways he had never thought to attempt.",
   "HERZAL-HEPHS_BLUEPRINTS.title": "Heph's Blueprints",
-  "HERZAL-HERZALS_ANVIL.description": "Whenever you gain [gold]Armor[/gold], gain an additional [blue]{ArmorPower:diff()}[/blue] [gold]Armor[/gold].",
+  "HERZAL-HERZALS_ANVIL.description": "Whenever you gain [gold]Armor[/gold] from an Attack or Skill, gain an additional [blue]{ArmorPower:diff()}[/blue] [gold]Armor[/gold].",
   "HERZAL-HERZALS_ANVIL.flavor": "After completing the Rail, Herzal destroyed his anvil as a symbol that his life's work was complete.",
   "HERZAL-HERZALS_ANVIL.title": "Herzal's Anvil",
   "HERZAL-FUSED_PYRESHARD.description": "Upon pickup, [gold]Enchant[/gold] an Attack with [purple]Pyre Heart[/purple].",
   "HERZAL-FUSED_PYRESHARD.flavor": "The day Herzal defied the child, he bound their essence within a Shardsoul.",
   "HERZAL-FUSED_PYRESHARD.title": "Fused Pyreshard"
-  
 }

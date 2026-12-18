@@ -8,13 +8,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class AcidShower() : HerzalCard(1,
+public class AcidShower() : HerzalCard(0,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move), new RepeatVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move), new RepeatVar(2)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -24,7 +24,7 @@ public class AcidShower() : HerzalCard(1,
         if (cardPlay.Target != null && cardPlay.Target.GetPowerAmount<WitherbloomPower>() > 0)
            hitCount = DynamicVars.Repeat.IntValue;
         if (cardPlay.Target != null)
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(hitCount).FromCard(this)
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(hitCount).FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }

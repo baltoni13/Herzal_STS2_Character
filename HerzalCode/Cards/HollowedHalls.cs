@@ -1,14 +1,10 @@
-using Herzal.HerzalCode.Cards;
 using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Cards;
 
@@ -20,7 +16,7 @@ public class HollowedHalls() : HerzalCard(3,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ArmorPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(9)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(7)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -42,6 +38,6 @@ public class HollowedHalls() : HerzalCard(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ArmorPower"].UpgradeValueBy(4);
+        DynamicVars["ArmorPower"].UpgradeValueBy(3);
     }
 }

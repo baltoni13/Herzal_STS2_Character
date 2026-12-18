@@ -11,13 +11,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class SoulCripple() : HerzalCard(1,
+public class SoulCripple() : HerzalCard(0,
     CardType.Attack, CardRarity.Common,
     TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [(CardKeyword.Exhaust)];
+    //public override IEnumerable<CardKeyword> CanonicalKeywords => [(CardKeyword.Exhaust)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
 
@@ -27,7 +27,7 @@ public class SoulCripple() : HerzalCard(1,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);

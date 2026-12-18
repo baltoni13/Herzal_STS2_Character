@@ -1,6 +1,15 @@
 {
-  "THE_ARCHITECT.talk.HERZAL-HERZAL.0-0r.char": "I am angry at the architect",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.0-0r.char": "Get ready to be judged!",
   "THE_ARCHITECT.talk.HERZAL-HERZAL.0-0r.next": "Continue",
-  "THE_ARCHITECT.talk.HERZAL-HERZAL.0-1r.ancient": "You die",
-  "THE_ARCHITECT.talk.HERZAL-HERZAL.0-attack": "Both"
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.0-1r.ancient": "You have no authority here, Titan.",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.1-0r.ancient": "Why are you even fighting me?\nI could help you get home...",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.1-0r.next": "Judge",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.1-1r.char": "Your corruption cannot stop peace!",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.1-1r.next": "Continue",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.1-2r.ancient": "Don't you [jitter]dare[/jitter] accuse me of spreading [jitter][red]corruption[/red][/jitter]!",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.2-0r.char": "Ha! No one can truly defeat a commander for peace!",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.2-0r.next": "Continue",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.2-1r.ancient": "But I can certainly send you back down.",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.2-1r.next": "Retort",
+  "THE_ARCHITECT.talk.HERZAL-HERZAL.2-2r.char": "Take this strike for peace!"
 }

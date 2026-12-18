@@ -11,7 +11,7 @@ namespace Herzal.HerzalCode.Cards;
 public class MushyRoom() : HerzalCard(1, CardType.Power,
     CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("AttackDamageReduction", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("AttackDamageReduction", 3)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
 

@@ -20,14 +20,14 @@ public class SubsumingBlade() : HerzalCard(1,
         }
     }
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move), new("Increase", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move), new("Increase", 2)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
         if (cardPlay.Target != null)
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(2).FromCard(this)
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(2).FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         if (Owner.PlayerCombatState != null)
@@ -41,8 +41,8 @@ public class SubsumingBlade() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1);
-        DynamicVars["Increase"].UpgradeValueBy(1);
+        //DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars["Increase"].UpgradeValueBy(2);
     }
     
     protected override void AfterDowngraded()

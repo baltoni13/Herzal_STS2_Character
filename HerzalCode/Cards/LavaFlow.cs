@@ -42,5 +42,6 @@ public class LavaFlow() : HerzalCard(2, CardType.Skill,
     protected override void OnUpgrade()
     {
         DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
+        //DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
     }
 }

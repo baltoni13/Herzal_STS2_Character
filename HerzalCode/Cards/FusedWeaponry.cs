@@ -13,6 +13,8 @@ public class FusedWeaponry() : HerzalCard(2,
     CardType.Skill, CardRarity.Rare,
     TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    
     protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Seekstone>();
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
@@ -35,6 +37,7 @@ public class FusedWeaponry() : HerzalCard(2,
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        //AddKeyword(CardKeyword.Innate);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

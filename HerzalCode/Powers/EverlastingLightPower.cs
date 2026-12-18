@@ -29,6 +29,6 @@ public class EverlastingLightPower() : HerzalPower
     {
         if (dealer == null || dealer != Owner && dealer.PetOwner?.Creature != Owner || !props.IsPoweredAttack() || result.TotalDamage <= 0)
             return;
-        await PowerCmd.Apply<ArmorPower>(choiceContext, dealer, Amount, dealer, (CardModel) null!);
+        await PowerCmd.Apply<ArmorPower>(choiceContext, dealer, Amount, dealer, null);
     }
 }

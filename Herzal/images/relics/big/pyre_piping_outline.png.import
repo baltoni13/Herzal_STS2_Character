@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drlhsvyqwk1x8"
-path="res://.godot/imported/character_icon_char_name.png-038d775b1c423e7ccedcb2acdd1f9520.ctex"
+uid="uid://be5r0a0pkxf8k"
+path="res://.godot/imported/pyre_piping_outline.png-2a53a69fe1f9a09e5c3c46b34cffc0f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Herzal/images/charui/character_icon_char_name.png"
-dest_files=["res://.godot/imported/character_icon_char_name.png-038d775b1c423e7ccedcb2acdd1f9520.ctex"]
+source_file="res://Herzal/images/relics/big/pyre_piping_outline.png"
+dest_files=["res://.godot/imported/pyre_piping_outline.png-2a53a69fe1f9a09e5c3c46b34cffc0f1.ctex"]
 
 [params]
 

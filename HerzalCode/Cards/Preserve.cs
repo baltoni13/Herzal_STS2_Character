@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class Preserve() : HerzalCard(0, CardType.Skill,
+public class Preserve() : HerzalCard(1, CardType.Skill,
     CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Retain];

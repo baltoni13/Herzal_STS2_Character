@@ -1,7 +1,9 @@
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -17,12 +19,12 @@ public class WitherbloomPower() : HerzalPower
     
     protected override object InitInternalData() => new Data();
     
-    public override Decimal ModifyDamageAdditive(
+    public override decimal ModifyDamageAdditive(
         Creature? target,
-        Decimal amount,
+        decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != Owner || !props.IsPoweredAttack()) //check if this entity was targeted and if the damage is attack damage
             return 0;
@@ -31,15 +33,17 @@ public class WitherbloomPower() : HerzalPower
 
     public override async Task AfterModifyingDamageAmount(CardModel? cardSource)
     {
+        if (cardSource != null && cardSource.Owner.Creature.GetPowerAmount<HoarfrostEffigyPower>() != 0)
+            return;
         var internalData = GetInternalData<Data>();
-        internalData.amountWhenAttackStarted = Amount;
-        if (internalData.amountWhenAttackStarted % 2 == 1)
-            internalData.amountWhenAttackStarted++;
-        await PowerCmd.ModifyAmount(null!, (PowerModel)this, -((internalData.amountWhenAttackStarted) / 2), null, null);
+        internalData.AmountWhenAttackStarted = Amount;
+        if (internalData.AmountWhenAttackStarted % 2 == 1)
+            internalData.AmountWhenAttackStarted++;
+        await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, -(internalData.AmountWhenAttackStarted / 2), null, null);
     }
 
     private class Data
     {
-        public int amountWhenAttackStarted;
+        public int AmountWhenAttackStarted;
     }
 }

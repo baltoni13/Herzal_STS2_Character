@@ -6,7 +6,7 @@ namespace Herzal.HerzalCode.Character;
 
 public class HerzalPotionPool : CustomPotionPoolModel
 {
-    public override Color LabOutlineColor => Herzal.Color;
+    public override Color LabOutlineColor => Herzal.Colour;
 
 
     public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();

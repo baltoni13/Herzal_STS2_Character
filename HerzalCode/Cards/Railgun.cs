@@ -13,9 +13,9 @@ public class Railgun() : HerzalCard(1, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(6),
+        new CalculationBaseVar(5),
         new ExtraDamageVar(3),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, _) =>
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(((Func<CardModel, Creature, decimal>) ((card, _) =>
         {
             return card.Owner.PlayerCombatState != null ? card.Owner.PlayerCombatState.AllCards.Count(c => c.Enchantment != null) : 0;
         }))!)
@@ -27,7 +27,7 @@ public class Railgun() : HerzalCard(1, CardType.Attack,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.CalculatedDamage)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);

@@ -1,5 +1,5 @@
-using Herzal.HerzalCode.Cards;
 using Herzal.HerzalCode.Enchantments;
+using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,9 +15,7 @@ public class MassProduction() : HerzalCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
-    public override bool GainsBlock => true;
-    
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [ new PowerVar<ArmorPower>(6)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Twinstone>();
 
@@ -25,7 +23,8 @@ public class MassProduction() : HerzalCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        await PowerCmd.Apply<ArmorPower>(choiceContext, Owner.Creature,
+            DynamicVars["ArmorPower"].IntValue, Owner.Creature, this);
         var enchantment = ModelDb.Enchantment<Twinstone>();
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
         var card = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, enchantment.CanEnchant, this)).FirstOrDefault();
@@ -36,6 +35,6 @@ public class MassProduction() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3);
+        DynamicVars["ArmorPower"].UpgradeValueBy(3);
     }
 }

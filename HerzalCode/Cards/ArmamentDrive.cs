@@ -26,5 +26,6 @@ public class ArmamentDrive() : HerzalCard(0,
     protected override void OnUpgrade()
     {
         AddKeyword(CardKeyword.Retain);
+        //EnergyCost.UpgradeBy(-1);
     }
 }

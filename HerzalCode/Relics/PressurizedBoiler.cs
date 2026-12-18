@@ -10,13 +10,11 @@ namespace Herzal.HerzalCode.Relics;
 
 public class PressurizedBoiler() : HerzalRelic
 {
-    private const string _turnsKey = "Turns";
-    
     public override RelicRarity Rarity =>
         RelicRarity.Starter;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(9, ValueProp.Unpowered), new DynamicVar("Turns", 3)];
+        [new DamageVar(9, ValueProp.Unpowered), new("Turns", 3)];
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {

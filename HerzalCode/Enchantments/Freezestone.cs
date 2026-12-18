@@ -27,16 +27,11 @@ public sealed class Freezestone : CustomEnchantmentModel
         IReadOnlyCollection<CardModel> flushedCards,
         IReadOnlyCollection<CardModel> retainedCards)
     {
-        var additionalFromAssemblyRoom = 0;
         if (player != Card.Owner)
             return Task.CompletedTask;
         var list = retainedCards.Where(c => !c.EnergyCost.CostsX && c.EnergyCost.GetWithModifiers(CostModifiers.Local) > 0).ToList();
-        if (AssemblyRoomPower.EnchantmentsTriggeredThisTurn <
-            Card.Owner.Creature.GetPowerAmount<AssemblyRoomPower>())
-            additionalFromAssemblyRoom = DynamicVars.Energy.IntValue;
         if (!list.Contains(Card)) return Task.CompletedTask;
-        Card.EnergyCost.AddUntilPlayed(-(DynamicVars.Energy.IntValue + additionalFromAssemblyRoom));
-        AssemblyRoomPower.IncreaseCount();
+        Card.EnergyCost.AddUntilPlayed(-DynamicVars.Energy.IntValue);
         return Task.CompletedTask;
     }
     

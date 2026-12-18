@@ -1,6 +1,7 @@
 using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -17,52 +18,31 @@ public class ExileFormPower() : HerzalPower
         PowerType.Buff;
 
     public override PowerStackType StackType =>
-        PowerStackType.Single;
-    
+        PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
+
     protected override object InitInternalData() => new Data();
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromPower<ArmorPower>(), HoverTipFactory.FromPower<VigorPower>()
-    ];
-    
-    public override Task BeforeAttack(AttackCommand command)
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        if (command.Attacker != Owner || !command.DamageProps.IsPoweredAttack())
+        if (cardPlay.Card.Owner != Owner.Player)
             return Task.CompletedTask;
-        var internalData = GetInternalData<Data>();
-        if (internalData.commandToModify != null || command.ModelSource != null && command.ModelSource is not CardModel || !command.DamageProps.IsPoweredAttack())
-            return Task.CompletedTask;
-        internalData.commandToModify = command;
-        internalData.amountWhenAttackStarted = Owner.GetPowerAmount<ArmorPower>();
+        GetInternalData<Data>().amountsForPlayedCards.Add(cardPlay.Card, Amount);
         return Task.CompletedTask;
     }
     
-    public override Decimal ModifyDamageAdditive(
-        Creature? target,
-        Decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource)
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (Owner != dealer || !props.IsPoweredAttack())
-            return 0;
-        var internalData = GetInternalData<Data>();
-        return internalData.commandToModify != null && cardSource != null && cardSource != internalData.commandToModify.ModelSource || internalData.commandToModify != null && internalData.commandToModify.Attacker != dealer ? 0 : Owner.GetPowerAmount<ArmorPower>();
+        int strength;
+        if (cardPlay.Card.Owner != Owner.Player || !GetInternalData<Data>().amountsForPlayedCards.Remove(cardPlay.Card, out strength) || strength <= 0)
+            return;
+        await Cmd.CustomScaledWait(0.1f, 0.2f);
+        await PowerCmd.Apply<ExileFormStrengthPower>(choiceContext, Owner, Amount, Owner, null);
     }
     
-    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
-    {
-        var internalData = GetInternalData<Data>();
-        if (command != internalData.commandToModify)
-            return;
-        await PowerCmd.Apply<ArmorPower>(choiceContext, Owner, -internalData.amountWhenAttackStarted, Owner, null!);
-        internalData.commandToModify = null;
-    }
-
     private class Data
     {
-        public AttackCommand? commandToModify;
-        public int amountWhenAttackStarted;
+        public readonly Dictionary<CardModel, int> amountsForPlayedCards = new Dictionary<CardModel, int>();
     }
 }

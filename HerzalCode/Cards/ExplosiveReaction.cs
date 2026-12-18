@@ -13,7 +13,7 @@ public class ExplosiveReaction() : HerzalCard(3,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move), new PowerVar<WitherbloomPower>(25)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move), new PowerVar<WitherbloomPower>(35)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -21,7 +21,7 @@ public class ExplosiveReaction() : HerzalCard(3,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);

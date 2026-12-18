@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class Boilerplate() : HerzalCard(2,
+public class Boilerplate() : HerzalCard(1,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
 {
@@ -30,5 +30,6 @@ public class Boilerplate() : HerzalCard(2,
     protected override void OnUpgrade()
     {
         DynamicVars["BlockForArmor"].UpgradeValueBy(1);
+        //EnergyCost.UpgradeBy(-1);
     }
 }

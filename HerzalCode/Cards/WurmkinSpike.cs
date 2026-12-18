@@ -14,11 +14,11 @@ public class WurmkinSpike() : HerzalCard(0,
 {
     protected override bool HasEnergyCostX => true;
     
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [(CardKeyword.Exhaust)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(8)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

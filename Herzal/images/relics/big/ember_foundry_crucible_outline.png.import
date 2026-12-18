@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjfrwcjc0m4c"
-path="res://.godot/imported/juggernaut_machine.png-c0464c2c18cc33ac6345929dccc5bd81.ctex"
+uid="uid://dowsdk187sh51"
+path="res://.godot/imported/ember_foundry_crucible_outline.png-caeb0a9cf6e3030b48adde7459dd4101.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Herzal/images/card_portraits/big/juggernaut_machine.png"
-dest_files=["res://.godot/imported/juggernaut_machine.png-c0464c2c18cc33ac6345929dccc5bd81.ctex"]
+source_file="res://Herzal/images/relics/big/ember_foundry_crucible_outline.png"
+dest_files=["res://.godot/imported/ember_foundry_crucible_outline.png-caeb0a9cf6e3030b48adde7459dd4101.ctex"]
 
 [params]
 

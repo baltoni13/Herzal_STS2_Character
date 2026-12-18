@@ -15,7 +15,7 @@ namespace Herzal.HerzalCode.Potions;
 
 public class SparkflintCatalyst: HerzalPotion
 {
-    public override PotionRarity Rarity => PotionRarity.Uncommon;
+    public override PotionRarity Rarity => PotionRarity.Common;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;
 
@@ -23,7 +23,7 @@ public class SparkflintCatalyst: HerzalPotion
     
     public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(10)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(8)];
     
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {

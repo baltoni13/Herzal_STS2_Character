@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Herzal.HerzalCode.Singletons;
 
-public class TookDamageThisCombatSingleton(): CustomSingletonModel(HookType.Combat)
+public abstract class TookDamageThisCombatSingleton(): CustomSingletonModel(HookType.Combat)
 {
     private static readonly Dictionary<int, Creature>
         CreaturesWhoTookDamage = new();

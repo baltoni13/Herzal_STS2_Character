@@ -15,9 +15,9 @@ public class Herzal : PlaceholderCharacterModel
 {
     public const string CharacterId = "Herzal";
 
-    public static readonly Color Color = new("c4af9b");
+    public static readonly Color Colour = new("c4af9b");
 
-    public override Color NameColor => Color;
+    public override Color NameColor => Colour;
     public override CharacterGender Gender => CharacterGender.Masculine;
     public override int StartingHp => 70;
 
@@ -58,8 +58,11 @@ public class Herzal : PlaceholderCharacterModel
         }
     }
 
-    public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
-    public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
-    public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
-    public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+    public override string CustomIconTexturePath => "character_icon_Herzal.png".CharacterUiPath();
+    public override string CustomCharacterSelectIconPath => "char_select_Herzal.png".CharacterUiPath();
+    public override string CustomCharacterSelectLockedIconPath => "char_select_Herzal_locked.png".CharacterUiPath();
+    public override string CustomMapMarkerPath => "map_marker_Herzal.png".CharacterUiPath();
+    
+
+    //public override string CustomCharacterSelectBg => "select_bg_Herzal.tscn".CharacterUiPath();
 }

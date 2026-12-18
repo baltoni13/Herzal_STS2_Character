@@ -33,7 +33,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="*" PrivateAssets="All"/>
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.9" PrivateAssets="All" />
         <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="All"/>
         <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="*"/>
         <!-- Generates a .pck file when building if only using simple assets. May not work on all setups. Uncomment to test. -->
@@ -58,6 +58,14 @@
         <None Include="Herzal.json"/>
         <None Include="project.godot"/>
         <None Include="Herzal/**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="Directory.Build.props" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Herzal\images\rewards\" />
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">

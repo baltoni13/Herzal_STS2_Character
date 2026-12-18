@@ -15,17 +15,9 @@ public sealed class Speedstone : CustomEnchantmentModel
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
     
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
-        if(cardPlay.Card != Card)
-            return Task.CompletedTask;
-        var additionalFromAssemblyRoom = 0;
-        if (AssemblyRoomPower.EnchantmentsTriggeredThisTurn <
-            Card.Owner.Creature.GetPowerAmount<AssemblyRoomPower>())
-            additionalFromAssemblyRoom = DynamicVars.Cards.IntValue;
-        AssemblyRoomPower.IncreaseCount();
-        CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue + additionalFromAssemblyRoom, cardPlay.Card.Owner);
-        return Task.CompletedTask;
+        if (cardPlay != null) await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, cardPlay.Card.Owner);
     }
 
     protected override string CustomIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".EnchantmentImagePath();

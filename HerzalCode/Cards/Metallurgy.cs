@@ -18,7 +18,7 @@ public class Metallurgy() : HerzalCard(2,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ArmorPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, ValueProp.Move), new CalculationExtraVar(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12, ValueProp.Move), new CalculationExtraVar(2)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -29,7 +29,7 @@ public class Metallurgy() : HerzalCard(2,
 
     protected override void OnUpgrade()
     {
+        DynamicVars.CalculationExtra.UpgradeValueBy(2);
         DynamicVars.Block.UpgradeValueBy(1);
-        DynamicVars.CalculationExtra.UpgradeValueBy(1);
     }
 }

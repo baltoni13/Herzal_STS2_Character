@@ -14,7 +14,7 @@ public class FortifiedPauldrons() : HerzalCard(1,
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ArmorPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmorPower>(5)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

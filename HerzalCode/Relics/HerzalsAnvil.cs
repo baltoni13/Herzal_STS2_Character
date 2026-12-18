@@ -1,5 +1,7 @@
 using BaseLib.Extensions;
+using Herzal.HerzalCode.Cards;
 using Herzal.HerzalCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -11,7 +13,7 @@ namespace Herzal.HerzalCode.Relics;
 public class HerzalsAnvil() : HerzalRelic
 {
     public override RelicRarity Rarity =>
-        RelicRarity.Uncommon;
+        RelicRarity.Common;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ArmorPower>()];
     
@@ -24,7 +26,10 @@ public class HerzalsAnvil() : HerzalRelic
         Creature? target,
         CardModel? cardSource)
     {
-        return power is not ArmorPower || target != Owner.Creature ? 0 : DynamicVars.Power<ArmorPower>().BaseValue;
+        return power is not ArmorPower or ArmorNextTurnPower || target != Owner.Creature || cardSource == null ||
+                cardSource is BatteringRam or TrainSteward
+            ? 0
+            : DynamicVars.Power<ArmorPower>().BaseValue;
     }
     
     public override Task AfterModifyingPowerAmountGiven(PowerModel power)

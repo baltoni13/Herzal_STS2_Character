@@ -30,7 +30,8 @@ public class ShieldOfWynghPower() : HerzalPower
     {
         if (target != Owner || dealer == null || !props.IsPoweredAttack())
             return;
-        await PowerCmd.Apply<WitherbloomPower>(choiceContext, dealer, Amount, Owner, null);
+        foreach (var enemy in CombatState.Enemies)
+            await PowerCmd.Apply<WitherbloomPower>(choiceContext, enemy, Amount, Owner, null);
     }
 
     public override async Task AfterSideTurnEnd(

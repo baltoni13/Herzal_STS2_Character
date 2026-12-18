@@ -17,7 +17,7 @@ public class Weldling() : HerzalCard(3, CardType.Attack,
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(22, ValueProp.Move), new BlockVar("BlockNextTurn", 11, ValueProp.Move)
+        new DamageVar(20, ValueProp.Move), new BlockVar("BlockNextTurn", 20, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(
@@ -32,7 +32,7 @@ public class Weldling() : HerzalCard(3, CardType.Attack,
                 dynamicVar.Props, this, cardPlay, out IEnumerable<AbstractModel> _);
             if (cardPlay.Target != null)
                 await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                    .FromCard(this)
+                    .FromCard(this, cardPlay)
                     .Targeting(cardPlay.Target)
                     .WithHitFx("vfx/vfx_attack_slash")
                     .Execute(choiceContext);
@@ -43,7 +43,7 @@ public class Weldling() : HerzalCard(3, CardType.Attack,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4);
-        DynamicVars["BlockNextTurn"].UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars["BlockNextTurn"].UpgradeValueBy(3);
     }
 }

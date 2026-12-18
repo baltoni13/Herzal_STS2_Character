@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blgmvn1gfufm1"
-path="res://.godot/imported/char_select_char_name_locked.png-40c740ab1c44c04c665321c260a51152.ctex"
+uid="uid://cw0u6iukbicxm"
+path="res://.godot/imported/pyresmith_outline.png-09cb544dbd5cc043f0ad2e1217ac6a02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Herzal/images/charui/char_select_char_name_locked.png"
-dest_files=["res://.godot/imported/char_select_char_name_locked.png-40c740ab1c44c04c665321c260a51152.ctex"]
+source_file="res://Herzal/images/relics/big/pyresmith_outline.png"
+dest_files=["res://.godot/imported/pyresmith_outline.png-09cb544dbd5cc043f0ad2e1217ac6a02.ctex"]
 
 [params]
 

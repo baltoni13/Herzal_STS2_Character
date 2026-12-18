@@ -1,4 +1,6 @@
 {
   "HERZAL-SPELLCHAIN.description": "After you play this card, create an [gold]Ethereal[/gold] copy with [gold]Exhaust[/gold] and no [gold]Spellchain[/gold].",
-  "HERZAL-SPELLCHAIN.title": "Spellchain"
+  "HERZAL-SPELLCHAIN.title": "Spellchain",
+  "HERZAL-TITANIC.description": "This card cannot be [gold]Enchanted[/gold].",
+  "HERZAL-TITANIC.title": "Titanic"
 }

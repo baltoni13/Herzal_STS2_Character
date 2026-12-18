@@ -31,9 +31,12 @@ public class SentryTurret() : HerzalCard(1,
                 continue;
             if (enchantment.CanEnchant(card))
                 CardCmd.Enchant(enchantment.ToMutable(), card, 1);
-            if (IsUpgraded)
-                card.EnergyCost.AddThisTurnOrUntilPlayed(-1);
             await CardPileCmd.Add(card, PileType.Hand);
         }
+    }
+
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
     }
 }

@@ -18,7 +18,7 @@ public class AncientSynergy() : HerzalCard(1,
         new DamageVar(4, ValueProp.Move),
         new CalculationBaseVar(0),
         new CalculationExtraVar(1),
-        new CalculatedVar("CalculatedHits").WithMultiplier(((Func<CardModel, Creature, Decimal>)((card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(e => e.HappenedThisTurn(card.CombatState) && e.CardPlay.Card.Owner == card.Owner)))!)
+        new CalculatedVar("CalculatedHits").WithMultiplier(((Func<CardModel, Creature, decimal>)((card, _) => CombatManager.Instance.History.CardPlaysFinished.Count(e => e.HappenedThisTurn(card.CombatState) && e.CardPlay.Card.Owner == card.Owner)))!)
     ];
 
     protected override async Task OnPlay(
@@ -28,7 +28,7 @@ public class AncientSynergy() : HerzalCard(1,
         if (CombatState != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
                 .WithHitCount((int)((CalculatedVar)DynamicVars["CalculatedHits"]).Calculate(cardPlay.Target))
-                .FromCard(this).TargetingAllOpponents(CombatState).Execute(choiceContext);
+                .FromCard(this, cardPlay).TargetingAllOpponents(CombatState).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

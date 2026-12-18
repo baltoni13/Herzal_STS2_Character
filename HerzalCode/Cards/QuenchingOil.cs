@@ -37,5 +37,10 @@ public class QuenchingOil() : HerzalCard(1,
         }
     }
 
-    protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
+    protected override void OnUpgrade()
+    {
+        //AddKeyword(CardKeyword.Retain);
+        DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+        //DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
+    }
 }

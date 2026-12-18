@@ -10,14 +10,13 @@ namespace Herzal.HerzalCode.Enchantments;
 
 public sealed class Keepstone : CustomEnchantmentModel
 {
-    
+    public override bool CanEnchantCardType(CardType cardType) => cardType is CardType.Attack or CardType.Skill;
     public override bool HasExtraCardText => true;
     
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
-        if (cardPlay.Card != Card)
-            return Task.CompletedTask;
-        CardPileCmd.Add(cardPlay.Card, PileType.Draw, CardPilePosition.Top);
+        if (cardPlay != null && cardPlay.ResultPile != PileType.Exhaust && !cardPlay.Card.IsDupe) 
+            CardPileCmd.Add(cardPlay.Card, PileType.Draw, CardPilePosition.Top);
         return Task.CompletedTask;
     }
     

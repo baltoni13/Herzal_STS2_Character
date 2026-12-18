@@ -23,7 +23,7 @@ public class SpikedriverColony() : HerzalCard(0,
     {
         if (card != this)
             return;
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Hand, Owner), 0.25f);
+        await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Hand, Owner);
     }
     
     protected override async Task OnPlay(
@@ -32,7 +32,7 @@ public class SpikedriverColony() : HerzalCard(0,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(DynamicVars.Repeat.IntValue)
-                .FromCard(this).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+                .FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

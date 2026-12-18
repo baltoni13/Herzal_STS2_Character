@@ -40,7 +40,7 @@ public class PyreSteward() : HerzalCard(2,
             cardPlay.Target != null && cardPlay.Target.Powers.All(p => p.ShouldOwnerDeathTriggerFatal());
         if (cardPlay.Target != null)
         {
-            var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(cardPlay.Target)
+            var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
             if (!shouldTriggerFatal || !attackCommand.Results.SelectMany(r => r).Any((Func<DamageResult, bool>) (r => r.WasTargetKilled)))
                 return;

@@ -3,6 +3,7 @@ using BaseLib.Extensions;
 using BaseLib.Utils;
 using Herzal.HerzalCode.Character;
 using Herzal.HerzalCode.Extensions;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Herzal.HerzalCode.Relics;
 
@@ -18,6 +19,7 @@ namespace Herzal.HerzalCode.Relics;
 [Pool(typeof(HerzalRelicPool))]
 public abstract class HerzalRelic : CustomRelicModel
 {
+    public override RelicModel GetUpgradeReplacement() => ModelDb.Relic<PressurizedBoiler>();
     public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
     protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
     protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();

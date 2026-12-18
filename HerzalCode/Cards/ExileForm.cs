@@ -11,22 +11,21 @@ namespace Herzal.HerzalCode.Cards;
 
 public class ExileForm() : HerzalCard(3, CardType.Power,
     CardRarity.Rare, TargetType.Self)
-{   
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromPower<ArmorPower>(), HoverTipFactory.FromPower<VigorPower>()
-    ];
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(2)];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PowerCmd.Apply<ExileFormPower>(choiceContext, Owner.Creature, 1,
+        await PowerCmd.Apply<ExileFormPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue,
             Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Strength.UpgradeValueBy(1);
     }
 }

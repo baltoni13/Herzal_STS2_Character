@@ -1,5 +1,3 @@
-using BaseLib.Extensions;
-using Herzal.HerzalCode.Cards;
 using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -10,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace Herzal.HerzalCode.Cards;
 
 public class Contagious() : HerzalCard(2,
-    CardType.Skill, CardRarity.Rare,
+    CardType.Skill, CardRarity.Uncommon,
     TargetType.AllEnemies)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

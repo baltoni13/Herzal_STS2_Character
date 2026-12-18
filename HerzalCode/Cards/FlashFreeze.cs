@@ -16,7 +16,7 @@ public class FlashFreeze() : HerzalCard(1,
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new PowerVar<WitherbloomPower>(4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new PowerVar<WitherbloomPower>(6)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -24,7 +24,7 @@ public class FlashFreeze() : HerzalCard(1,
     {
         if (cardPlay.Target != null)
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
@@ -35,7 +35,7 @@ public class FlashFreeze() : HerzalCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
-        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
     }
 }

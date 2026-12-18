@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dunywnodgflp1"
-path="res://.godot/imported/char_select_char_name.png-63b49e5d805745494122abdb93175b34.ctex"
+uid="uid://cl1u7vbc48ahn"
+path="res://.godot/imported/tuning_gear_outline.png-8ec41f756c9bcf59641d9873400087f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Herzal/images/charui/char_select_char_name.png"
-dest_files=["res://.godot/imported/char_select_char_name.png-63b49e5d805745494122abdb93175b34.ctex"]
+source_file="res://Herzal/images/relics/big/tuning_gear_outline.png"
+dest_files=["res://.godot/imported/tuning_gear_outline.png-8ec41f756c9bcf59641d9873400087f6.ctex"]
 
 [params]
 

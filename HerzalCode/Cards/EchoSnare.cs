@@ -12,11 +12,9 @@ namespace Herzal.HerzalCode.Cards;
 public class EchoSnare() : HerzalCard(0, CardType.Skill,
     CardRarity.Common, TargetType.AllEnemies)
 {
-    public override bool GainsBlock => true;
-    
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WitherbloomPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3, ValueProp.Move), new PowerVar<WitherbloomPower>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WitherbloomPower>(4)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -28,12 +26,11 @@ public class EchoSnare() : HerzalCard(0, CardType.Skill,
                 await PowerCmd.Apply<WitherbloomPower>(choiceContext, hittableEnemy,
                     DynamicVars.Power<WitherbloomPower>().BaseValue,
                     Owner.Creature, this);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        //await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Power<WitherbloomPower>().UpgradeValueBy(2);
-        DynamicVars.Block.UpgradeValueBy(1);
     }
 }

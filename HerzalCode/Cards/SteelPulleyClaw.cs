@@ -1,6 +1,4 @@
-using Herzal.HerzalCode.Cards;
 using Herzal.HerzalCode.Enchantments;
-using Herzal.HerzalCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,7 +22,19 @@ public class SteelPulleyClaw() : HerzalCard(1,
         CardPlay play)
     {
         var enchantment = ModelDb.Enchantment<Smidgestone>();
-        await PowerCmd.Apply<SteelPulleyClawPower>(choiceContext, Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
+        var count = DynamicVars.Cards.IntValue;
+        var drawPile = Draw.GetPile(Owner);
+        if (drawPile.Cards.Count == 0)
+            await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
+        else if (drawPile.Cards.Count < count && Discard.GetPile(Owner).Cards.Any())
+        {
+            var alreadyInDraw = drawPile.Cards.ToList();
+            await CardPileCmd.Shuffle(choiceContext, Owner);
+            await CardPileCmd.Add(alreadyInDraw.Where((Func<CardModel, bool>) (c => c.Pile == drawPile)).Reverse(), drawPile, CardPilePosition.Top, skipVisuals: true);
+        }
+        var topCards = drawPile.Cards.Take(count).ToList();
+            foreach (var card in topCards.Where(enchantment.CanEnchant))
+                CardCmd.Enchant(enchantment.ToMutable(), card, 1);
         await CardPileCmd.Draw(choiceContext, 1, Owner);
     }
 

@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Herzal.HerzalCode.Cards;
 
-public class TheGreatDecay() : HerzalCard(1,
+public class TheGreatDecay() : HerzalCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {

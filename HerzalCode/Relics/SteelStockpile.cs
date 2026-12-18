@@ -18,7 +18,7 @@ public class SteelStockpile() : HerzalRelic
     private int _turnsSeen;
     
     public override RelicRarity Rarity =>
-        RelicRarity.Common;
+        RelicRarity.Uncommon;
     
     public override bool ShowCounter => true;
     
